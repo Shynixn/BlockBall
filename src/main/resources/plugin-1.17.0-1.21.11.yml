@@ -1,5 +1,5 @@
 name: BlockBall
-version: 7.47.0
+version: 7.48.0
 author: Shynixn
 main: com.github.shynixn.blockball.BlockBallPlugin
 softdepend: [ PlaceholderAPI, LuckPerms]

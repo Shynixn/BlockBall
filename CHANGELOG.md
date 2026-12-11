@@ -1,5 +1,13 @@
 # Changelog
 
+## Release 7.48.0
+
+### Changes
+
+* #777 Added support for Minecraft 26.4.x
+
+---
+
 ## Release 7.47.0
 
 ### Changes
