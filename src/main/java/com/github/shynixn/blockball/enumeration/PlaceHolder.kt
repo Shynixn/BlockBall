@@ -584,7 +584,7 @@ enum class PlaceHolder(val text: String, val f: (Player?, SoccerGame?, Map<Strin
                     "0.00"
                 } else {
                     val result =
-                        playerData.statsMeta.scoredGoals.toDouble() / playerData.statsMeta.playedGames.toDouble()
+                        playerData.statsMeta.scoredGoalsFull.toDouble() / playerData.statsMeta.playedGames.toDouble()
                     String.format("%.2f", result)
                 }
             } else {

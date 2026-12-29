@@ -35,7 +35,7 @@ class StatsServiceImpl(
             while (!isDisposed) {
                 val stats = LeaderBoardStats()
                 playerDataRepository.getAll().forEach { playerInfo ->
-                    computeLeaderBoard(playerInfo, stats)
+                    LeaderBoardCalculator.addPlayer(playerInfo, stats)
                 }
                 leaderBoardStats = stats
                 delay(1000L * 60 * refreshTime)
@@ -64,8 +64,10 @@ class StatsServiceImpl(
     override fun close() {
         isDisposed = true
     }
+}
 
-    private fun computeLeaderBoard(playerInfo: PlayerInformation, leaderBoardStats: LeaderBoardStats) {
+internal object LeaderBoardCalculator {
+    fun addPlayer(playerInfo: PlayerInformation, leaderBoardStats: LeaderBoardStats) {
         executeLeaderBoardOrderingInt(
             leaderBoardStats.topTenWins,
             playerInfo
@@ -122,13 +124,6 @@ class StatsServiceImpl(
                 (statsMeta.winsAmount.toFloat() / statsMeta.joinedGames.toFloat())
             }
         }
-        executeLeaderBoardOrderingFloat(leaderBoardStats.topTenWinRate, playerInfo) { statsMeta ->
-            if (statsMeta.playedGames == 0) {
-                0.0F
-            } else {
-                statsMeta.winsAmount.toFloat() / statsMeta.playedGames.toFloat()
-            }
-        }
 
         executeLeaderBoardOrderingFloat(leaderBoardStats.topTenGoalsPerGame, playerInfo) { statsMeta ->
             if (statsMeta.joinedGames == 0) {
@@ -141,7 +136,7 @@ class StatsServiceImpl(
             if (statsMeta.playedGames == 0) {
                 0.0F
             } else {
-                statsMeta.scoredGoals.toFloat() / statsMeta.playedGames.toFloat()
+                statsMeta.scoredGoalsFull.toFloat() / statsMeta.playedGames.toFloat()
             }
         }
 
@@ -156,7 +151,7 @@ class StatsServiceImpl(
             if (statsMeta.playedGames == 0) {
                 0.0F
             } else {
-                statsMeta.scoredOwnGoals.toFloat() / statsMeta.playedGames.toFloat()
+                statsMeta.scoredOwnGoalsFull.toFloat() / statsMeta.playedGames.toFloat()
             }
         }
 
@@ -171,7 +166,7 @@ class StatsServiceImpl(
             if (statsMeta.playedGames == 0) {
                 0.0F
             } else {
-                (statsMeta.scoredOwnGoals.toFloat() + statsMeta.scoredGoals.toFloat()) / statsMeta.playedGames.toFloat()
+                (statsMeta.scoredOwnGoalsFull.toFloat() + statsMeta.scoredGoalsFull.toFloat()) / statsMeta.playedGames.toFloat()
             }
         }
     }
