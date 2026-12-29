@@ -7,6 +7,44 @@ import kotlin.test.assertEquals
 
 class LeaderBoardCalculatorTest {
     @Test
+    fun completedGameAveragesExcludeGoalsFromUnfinishedGames() {
+        val board = LeaderBoardStats()
+        val player = PlayerInformation().apply {
+            playerName = "Alex"
+            statsMeta.joinedGames = 4
+            statsMeta.playedGames = 2
+            statsMeta.scoredGoals = 10
+            statsMeta.scoredOwnGoals = 4
+            statsMeta.scoredGoalsFull = 3
+            statsMeta.scoredOwnGoalsFull = 1
+        }
+
+        LeaderBoardCalculator.addPlayer(player, board)
+
+        assertEquals(1.5F, board.topTenGoalsPerGameFull.single().second)
+        assertEquals(0.5F, board.topTenOwnGoalsPerGameFull.single().second)
+        assertEquals(2.0F, board.topTenTotalGoalsPerGameFull.single().second)
+        assertEquals(2.5F, board.topTenGoalsPerGame.single().second)
+        assertEquals(1.0F, board.topTenOwnGoalsPerGame.single().second)
+        assertEquals(3.5F, board.topTenTotalGoalsPerGame.single().second)
+    }
+
+    @Test
+    fun noCompletedGamesHaveZeroAverages() {
+        val board = LeaderBoardStats()
+        val player = PlayerInformation().apply {
+            statsMeta.joinedGames = 1
+            statsMeta.scoredGoals = 1
+        }
+
+        LeaderBoardCalculator.addPlayer(player, board)
+
+        assertEquals(0.0F, board.topTenGoalsPerGameFull.single().second)
+        assertEquals(0.0F, board.topTenOwnGoalsPerGameFull.single().second)
+        assertEquals(0.0F, board.topTenTotalGoalsPerGameFull.single().second)
+    }
+
+    @Test
     fun winRateRanksEachPlayerOnceByGamesJoined() {
         val board = LeaderBoardStats()
         val player = PlayerInformation().apply {

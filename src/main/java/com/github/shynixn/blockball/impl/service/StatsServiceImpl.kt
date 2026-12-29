@@ -136,7 +136,7 @@ internal object LeaderBoardCalculator {
             if (statsMeta.playedGames == 0) {
                 0.0F
             } else {
-                statsMeta.scoredGoals.toFloat() / statsMeta.playedGames.toFloat()
+                statsMeta.scoredGoalsFull.toFloat() / statsMeta.playedGames.toFloat()
             }
         }
 
@@ -151,7 +151,7 @@ internal object LeaderBoardCalculator {
             if (statsMeta.playedGames == 0) {
                 0.0F
             } else {
-                statsMeta.scoredOwnGoals.toFloat() / statsMeta.playedGames.toFloat()
+                statsMeta.scoredOwnGoalsFull.toFloat() / statsMeta.playedGames.toFloat()
             }
         }
 
@@ -166,7 +166,7 @@ internal object LeaderBoardCalculator {
             if (statsMeta.playedGames == 0) {
                 0.0F
             } else {
-                (statsMeta.scoredOwnGoals.toFloat() + statsMeta.scoredGoals.toFloat()) / statsMeta.playedGames.toFloat()
+                (statsMeta.scoredOwnGoalsFull.toFloat() + statsMeta.scoredGoalsFull.toFloat()) / statsMeta.playedGames.toFloat()
             }
         }
     }
